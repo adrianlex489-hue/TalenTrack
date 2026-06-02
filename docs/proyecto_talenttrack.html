@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Proyecto TalentTrack — TECNO SUR S.A.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    line-height: 1.7;
+}
+.portada {
+    background: linear-gradient(160deg, #0b1a2e 0%, #0c4a6e 45%, #0369a1 80%, #0ea5e9 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+.portada::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(14,165,233,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(14,165,233,.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+.portada .logo-icon {
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, #0c4a6e, #0ea5e9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center; justify-content: center;
+    border: 4px solid rgba(147,197,253,.35);
+    box-shadow: 0 12px 40px rgba(0,0,0,.4), 0 0 0 8px rgba(14,165,233,.15);
+    margin-bottom: 24px;
+    position: relative; z-index: 2;
+}
+.portada .logo-icon span { color: #fff; font-size: 2.2rem; font-weight: 900; }
+.portada h1 { font-size: 2.8rem; font-weight: 900; letter-spacing: -1px; position: relative; z-index: 2; }
+.portada h1 span { color: #7dd3fc; font-weight: 300; font-size: 1.2rem; display: block; letter-spacing: 4px; margin-top: 4px; }
+.portada .sub { font-size: 1.1rem; color: rgba(255,255,255,.7); margin-top: 12px; max-width: 600px; position: relative; z-index: 2; }
+.portada .meta { margin-top: 40px; font-size: .85rem; color: rgba(255,255,255,.5); position: relative; z-index: 2; }
+.container { max-width: 900px; margin: 0 auto; padding: 60px 30px; }
+h2 {
+    font-size: 1.5rem; font-weight: 800;
+    color: #0c4a6e;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #0ea5e9;
+    display: inline-block;
+}
+h3 { font-size: 1.1rem; font-weight: 700; color: #0369a1; margin: 24px 0 10px; }
+h4 { font-size: .95rem; font-weight: 700; color: #0c4a6e; margin: 18px 0 8px; }
+p { margin-bottom: 12px; font-size: .95rem; color: #334155; text-align: justify; }
+ul, ol { margin: 8px 0 16px 20px; }
+li { margin-bottom: 6px; font-size: .93rem; color: #475569; }
+strong { color: #0c4a6e; }
+em { color: #0369a1; }
+.tabla-modulos { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .88rem; }
+.tabla-modulos th { background: #0c4a6e; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+.tabla-modulos td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.tabla-modulos tr:nth-child(even) { background: #f8fafc; }
+.tabla-modulos tr:hover { background: #f1f5f9; }
+.beneficios { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.beneficio-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; border-left: 4px solid #0ea5e9; }
+.beneficio-item h4 { margin: 0 0 6px; font-size: .9rem; }
+.beneficio-item p { font-size: .85rem; margin: 0; }
+.tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.tech-item { background: #f1f5f9; border-radius: 8px; padding: 12px 16px; font-size: .85rem; }
+.tech-item strong { display: block; margin-bottom: 2px; }
+@media print {
+    body { background: #fff; }
+    .portada { min-height: 100vh; page-break-after: always; }
+    .container { padding: 40px 20px; }
+    .beneficios { grid-template-columns: 1fr 1fr; }
+    .tech-grid { grid-template-columns: 1fr 1fr; }
+    h2 { margin-top: 30px; }
+}
+@media (max-width: 600px) {
+    .beneficios { grid-template-columns: 1fr; }
+    .tech-grid { grid-template-columns: 1fr; }
+    .portada h1 { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<div class="portada">
+    <div class="logo-icon"><span>TS</span></div>
+    <h1>TALENTTRACK<span>Sistema de Empleabilidad y Desarrollo Profesional</span></h1>
+    <p class="sub">Propuesta integral para fortalecer la inserción laboral de estudiantes técnicos mediante herramientas digitales de autoconocimiento, marca personal y planificación de carrera.</p>
+    <p class="sub" style="font-size:.9rem;margin-top:4px;">TECNO SUR S.A. &mdash; Programa de Empleabilidad</p>
+    <div class="meta">
+        <p>Documento de proyecto &mdash; Versión 1.0 &mdash; <?= date('Y') ?></p>
+    </div>
+</div>
+
+<!-- ============ CONTENIDO ============ -->
+<div class="container">
+
+<!-- 1. DESCRIPCIÓN DE LA PROBLEMÁTICA -->
+<h2>1. Descripción de la Problemática</h2>
+
+<p>La empresa <strong>TECNO SUR S.A.</strong>, dedicada a la formación técnica especializada en carreras como Electricidad Industrial, Automatización, Electrónica, Mecánica de Mantenimiento, entre otras, enfrenta una brecha significativa entre la formación académica de sus estudiantes y las exigencias reales del mercado laboral peruano. Los egresados poseen sólidos conocimientos técnicos, pero presentan debilidades notorias en habilidades blandas, marca personal, planificación estratégica de carrera y adaptación a los procesos de selección modernos.</p>
+
+<p>Esta problemática se manifiesta en diversas dimensiones. En primer lugar, los estudiantes carecen de un <strong>autoconocimiento estructurado</strong> de sus competencias técnicas y blandas, lo que les impide identificar áreas de mejora y fortalezas diferenciadoras. En segundo lugar, la mayoría no cuenta con un <strong>CV optimizado para sistemas ATS</strong> (<em>Applicant Tracking System</em>) ni con un perfil de LinkedIn profesional, herramientas indispensables en los procesos de reclutamiento actuales. Asimismo, la falta de un <strong>plan de carrera definido</strong> con metas SMART y una proyección a mediano plazo limita su capacidad de orientar su desarrollo profesional de manera efectiva.</p>
+
+<p>Finalmente, muchos estudiantes experimentan dificultades para comunicar su propuesta de valor en entrevistas y presentaciones profesionales (elevator pitch), lo que reduce sus oportunidades de inserción laboral. La empresa requiere, por tanto, una solución integral que aborde estas deficiencias y prepare a sus egresados para competir exitosamente en el mercado laboral técnico.</p>
+
+<!-- 2. NOMBRE DEL SISTEMA -->
+<h2>2. Nombre del Sistema Web</h2>
+
+<p><strong>TALENTTRACK</strong> — Sistema de Empleabilidad y Desarrollo Profesional para TECNO SUR S.A.</p>
+<p>El nombre combina los conceptos de <em>"talent"</em> (talento) y <em>"track"</em> (seguimiento), reflejando la misión del sistema: <strong>acompañar al estudiante en su ruta de desarrollo profesional</strong>, desde el autodiagnóstico inicial hasta la inserción laboral, brindando herramientas para potenciar su talento técnico y personal.</p>
+
+<!-- 3. OBJETIVOS -->
+<h2>3. Objetivos del Sistema</h2>
+
+<h3>3.1. Objetivo General</h3>
+<p>Desarrollar e implementar un sistema web integral de empleabilidad y desarrollo profesional que permita a los estudiantes técnicos de TECNO SUR S.A. fortalecer sus competencias blandas, construir una marca personal sólida, planificar su carrera profesional y mejorar su inserción en el mercado laboral, mediante herramientas digitales interactivas y secuenciales.</p>
+
+<h3>3.2. Objetivos Específicos</h3>
+<ol>
+    <li><strong>Autodiagnóstico de competencias:</strong> Implementar un módulo de autoevaluación que permita al estudiante identificar sus fortalezas técnicas, habilidades blandas, nivel de inglés y áreas de mejora mediante preguntas estructuradas por especialidad y un análisis FODA personal.</li>
+    <li><strong>Propuesta de valor y marca personal:</strong> Desarrollar un módulo guiado para que el estudiante defina su propósito profesional, ventajas competitivas y propuesta de valor diferenciadora en el mercado técnico.</li>
+    <li><strong>CV optimizado para ATS:</strong> Crear un generador de currículum profesional en formato PDF compatible con sistemas ATS, que incluya experiencia laboral, formación académica, certificaciones y habilidades técnicas.</li>
+    <li><strong>Perfil LinkedIn optimizado:</strong> Proveer una guía interactiva de optimización de perfil LinkedIn con recomendaciones específicas para el perfil técnico-industrial.</li>
+    <li><strong>Elevator Pitch:</strong> Implementar un módulo para que el estudiante diseñe, registre y evalúe su presentación profesional de 1 minuto, incluyendo guion, duración y retroalimentación.</li>
+    <li><strong>Plan de carrera y metas SMART:</strong> Desarrollar herramientas de planificación estratégica que permitan al estudiante definir metas específicas, medibles, alcanzables, relevantes y temporales, así como un plan de carrera a 3 y 5 años con acciones de reskilling y upskilling.</li>
+    <li><strong>Recursos de aprendizaje continuo:</strong> Implementar un repositorio de recursos educativos (cursos, videos, artículos) personalizados según la especialidad y los resultados del autodiagnóstico del estudiante.</li>
+    <li><strong>Seguimiento de progreso:</strong> Establecer un sistema de monitoreo que permita al estudiante visualizar su avance a través de los módulos, con una barra de progreso general y registro de módulos completados.</li>
+</ol>
+
+<!-- 4. PROPUESTA DE SOLUCIÓN -->
+<h2>4. Propuesta de Solución</h2>
+
+<p>TALENTTRACK se concibe como un <strong>sistema web progresivo y secuencial</strong> que guía al estudiante a través de siete módulos interconectados, diseñados bajo un enfoque de <em>ruta de aprendizaje profesional</em>. Cada módulo debe ser completado en orden, garantizando que el estudiante construya su perfil profesional de manera sólida y coherente.</p>
+
+<p>El flujo del sistema comienza con el <strong>autodiagnóstico</strong>, donde el estudiante evalúa sus competencias técnicas y blandas mediante preguntas adaptadas a su especialidad. Esta información alimenta los módulos subsiguientes: la <strong>propuesta de valor</strong> utiliza los resultados del autodiagnóstico para ayudar al estudiante a definir su propósito y ventajas competitivas. El módulo de <strong>CV y LinkedIn</strong> permite materializar esta propuesta en un currículum profesional descargable y un perfil digital optimizado. El <strong>elevator pitch</strong> entrena al estudiante en la comunicación oral de su propuesta de valor. Finalmente, las <strong>metas SMART</strong> y el <strong>plan de carrera</strong> proyectan el desarrollo profesional a 3 y 5 años, integrando todos los elementos anteriores.</p>
+
+<p>El sistema incluye un <strong>dashboard personalizado</strong> con indicadores de progreso, una sección de <strong>recursos de aprendizaje</strong> recomendados según el perfil del estudiante, y un sistema de autenticación segura que incluye inicio de sesión con Google y recuperación de contraseña por correo electrónico. Los módulos están bloqueados secuencialmente, asegurando que el estudiante complete cada etapa antes de avanzar a la siguiente.</p>
+
+<p>La arquitectura del sistema sigue el patrón <strong>MVC simplificado</strong> con PHP en el backend, MySQL como gestor de base de datos, y un frontend moderno basado en AdminLTE 3, Chart.js para visualizaciones y SweetAlert2 para notificaciones interactivas. La generación de CV en PDF se realiza mediante la librería Dompdf, que permite crear documentos con formato profesional compatible con sistemas ATS.</p>
+
+<!-- 5. MÓDULOS DEL SISTEMA -->
+<h2>5. Módulos del Sistema</h2>
+
+<table class="tabla-modulos">
+    <thead>
+        <tr>
+            <th style="width:20px;">#</th>
+            <th style="width:180px;">Módulo</th>
+            <th>Descripción</th>
+            <th style="width:100px;">Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td><strong>Autodiagnóstico</strong></td>
+            <td>Evaluación estructurada de competencias técnicas y blandas mediante preguntas por especialidad (escala 1-5), análisis FODA personal, autoevaluación general y nivel de inglés. Los resultados se almacenan y se utilizan para personalizar recomendaciones en módulos posteriores.</td>
+            <td>Implementado</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td><strong>Propuesta de Valor</strong></td>
+            <td>Define el propósito profesional, visión de desarrollo, ventajas competitivas (3) y propuesta de valor resumida. Se identifica el público objetivo (empresas, reclutadores) para orientar la marca personal.</td>
+            <td>Implementado</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td><strong>CV y LinkedIn</strong></td>
+            <td>Formulario multi-paso para capturar datos profesionales: título, resumen, experiencia laboral (2 puestos), educación (2 niveles), certificaciones, habilidades técnicas, idiomas y LinkedIn. Incluye generación de PDF profesional y guía de optimización de perfil LinkedIn.</td>
+            <td>Implementado</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td><strong>Elevator Pitch</strong></td>
+            <td>Diseño de presentación profesional de 1 minuto con guion, duración, URL de video y feedback personalizado. Prepara al estudiante para entrevistas y presentaciones ejecutivas.</td>
+            <td>Implementado</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td><strong>Metas SMART</strong></td>
+            <td>Definición de 3 metas profesionales con estructura SMART (Específico, Medible, Alcanzable, Relevante, Temporal) y seguimiento de cumplimiento. Cada meta incluye análisis detallado de cada criterio.</td>
+            <td>Implementado</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td><strong>Plan de Carrera</strong></td>
+            <td>Proyección profesional a 3 y 5 años con: puesto actual, puesto deseado, acciones anuales, reskilling, upskilling, certificaciones, estrategias nacionales e internacionales, y mentoría deseada. Integra los hallazgos de todos los módulos anteriores.</td>
+            <td>Implementado</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td><strong>Recursos</strong></td>
+            <td>Repositorio de recursos de aprendizaje (cursos, videos, artículos) recomendados según la especialidad del estudiante y los resultados de su autodiagnóstico. Incluye recursos personalizados por área de mejora.</td>
+            <td>Implementado</td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- 6. ROLES -->
+<h2>6. Roles del Sistema</h2>
+
+<p>El sistema contempla un <strong>rol único de usuario</strong>, correspondiente al estudiante o egresado de las carreras técnicas ofrecidas por TECNO SUR S.A. Cada usuario se registra con su correo electrónico (o mediante Google OAuth) y selecciona su <strong>especialidad técnica</strong> dentro del catálogo de carreras disponibles:</p>
+
+<ul>
+    <li>Electricidad Industrial</li>
+    <li>Automatización Industrial</li>
+    <li>Electrónica</li>
+    <li>Mecánica de Mantenimiento</li>
+    <li>Electromecánica</li>
+    <li>Instrumentación Industrial</li>
+    <li>Energías Renovables</li>
+    <li>Soldadura Industrial</li>
+    <li>Refrigeración y Climatización</li>
+    <li>Redes y Telecomunicaciones</li>
+    <li>Ingeniería de Software</li>
+</ul>
+
+<p>La especialidad seleccionada determina las preguntas del autodiagnóstico, las recomendaciones de recursos y la personalización de los módulos. Todos los usuarios tienen acceso a los mismos módulos y funcionalidades, diferenciándose únicamente por su especialidad técnica y su progreso individual en el sistema.</p>
+
+<!-- 7. BENEFICIOS -->
+<h2>7. Beneficios del Sistema</h2>
+
+<div class="beneficios">
+
+<div class="beneficio-item">
+    <h4>Para los Estudiantes</h4>
+    <p><strong>Autoconocimiento:</strong> Identifican sus fortalezas y áreas de mejora mediante una autoevaluación estructurada.</p>
+</div>
+
+<div class="beneficio-item">
+    <h4>Para los Estudiantes</h4>
+    <p><strong>Marca personal:</strong> Construyen una propuesta de valor sólida y diferenciadora para el mercado técnico.</p>
+</div>
+
+<div class="beneficio-item">
+    <h4>Para los Estudiantes</h4>
+    <p><strong>CV profesional:</strong> Obtienen un currículum optimizado para ATS en formato PDF descargable.</p>
+</div>
+
+<div class="beneficio-item">
+    <h4>Para los Estudiantes</h4>
+    <p><strong>Planificación:</strong> Definen metas SMART y un plan de carrera a 3-5 años con acciones concretas.</p>
+</div>
+
+<div class="beneficio-item">
+    <h4>Para los Estudiantes</h4>
+    <p><strong>Preparación laboral:</strong> Mejoran sus habilidades de comunicación oral y presentación profesional.</p>
+</div>
+
+<div class="beneficio-item">
+    <h4>Para los Estudiantes</h4>
+    <p><strong>Aprendizaje continuo:</strong> Acceden a recursos educativos personalizados según su perfil y necesidades.</p>
+</div>
+
+<div class="beneficio-item">
+    <h4>Para TECNO SUR S.A.</h4>
+    <p><strong>Egresados competitivos:</strong> Estudiantes mejor preparados para el mercado laboral, elevando el prestigio institucional.</p>
+</div>
+
+<div class="beneficio-item">
+    <h4>Para TECNO SUR S.A.</h4>
+    <p><strong>Seguimiento:</strong> Monitoreo del progreso y preparación de los estudiantes para la inserción laboral.</p>
+</div>
+
+<div class="beneficio-item">
+    <h4>Para TECNO SUR S.A.</h4>
+    <p><strong>Diferenciación:</strong> Programa de empleabilidad innovador que agrega valor a la oferta educativa de la empresa.</p>
+</div>
+
+<div class="beneficio-item">
+    <h4>Para TECNO SUR S.A.</h4>
+    <p><strong>Vinculación empresa-egresado:</strong> Canal digital para mantener contacto con egresados y apoyar su desarrollo profesional continuo.</p>
+</div>
+
+</div>
+
+<!-- 8. TECNOLOGÍAS -->
+<h2>8. Tecnologías Recomendadas</h2>
+
+<div class="tech-grid">
+    <div class="tech-item"><strong>Frontend</strong> HTML5, CSS3, JavaScript, AdminLTE 3 (Bootstrap 4), Font Awesome 6</div>
+    <div class="tech-item"><strong>Backend</strong> PHP 8.3 (nativo, sin frameworks)</div>
+    <div class="tech-item"><strong>Base de datos</strong> MySQL 8.0 / MariaDB 10.4</div>
+    <div class="tech-item"><strong>Generación PDF</strong> Dompdf 3.1 (HTML a PDF)</div>
+    <div class="tech-item"><strong>Autenticación</strong> Google OAuth 2.0, PHPMailer (correo SMTP)</div>
+    <div class="tech-item"><strong>Gráficos</strong> Chart.js, SVG animado</div>
+    <div class="tech-item"><strong>Notificaciones</strong> SweetAlert2</div>
+    <div class="tech-item"><strong>Librerías JS</strong> jQuery 3.7, Bootstrap 4.6, DataTables</div>
+    <div class="tech-item"><strong>Servidor web</strong> Apache (XAMPP / WampServer)</div>
+    <div class="tech-item"><strong>Estilos</strong> CSS3 con variables, modo oscuro/claro</div>
+</div>
+
+<!-- 9. CONCLUSIÓN -->
+<h2>9. Conclusión</h2>
+
+<p>El sistema <strong>TALENTTRACK</strong> representa una solución integral y estructurada a la problemática de empleabilidad que enfrentan los estudiantes técnicos de TECNO SUR S.A. A través de una ruta de aprendizaje secuencial que abarca desde el autodiagnóstico hasta la planificación de carrera, el sistema dota al estudiante de las herramientas necesarias para construir una marca personal sólida, optimizar su presentación profesional y proyectar su desarrollo a mediano plazo.</p>
+
+<p>La implementación de módulos interconectados —autodiagnóstico, propuesta de valor, CV optimizado ATS, LinkedIn, elevator pitch, metas SMART, plan de carrera y recursos de aprendizaje— garantiza que el estudiante desarrolle de manera progresiva y coherente las competencias y herramientas requeridas por el mercado laboral actual. La generación de CV en formato PDF compatible con ATS y la guía de optimización de LinkedIn constituyen elementos diferenciadores que impactan directamente en la empleabilidad del egresado.</p>
+
+<p>Desde una perspectiva tecnológica, el sistema emplea herramientas modernas y ampliamente adoptadas (PHP 8, MySQL, Dompdf, Google OAuth), lo que garantiza su mantenibilidad, escalabilidad y seguridad. La arquitectura modular y el diseño responsivo permiten su uso desde cualquier dispositivo, facilitando el acceso de los estudiantes en cualquier momento y lugar.</p>
+
+<p>En conclusión, TALENTTRACK no solo resuelve las deficiencias identificadas en la preparación profesional de los estudiantes, sino que posiciona a TECNO SUR S.A. como una institución comprometida con el éxito laboral de sus egresados, generando valor tanto para los estudiantes como para la empresa y la industria en general.</p>
+
+</div>
+
+</body>
+</html>
